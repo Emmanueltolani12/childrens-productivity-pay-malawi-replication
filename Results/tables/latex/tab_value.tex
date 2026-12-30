@@ -1,0 +1,37 @@
+\begin{table}
+\centering
+\caption{Value of a child's day and output that rests on it}\label{tab:value}
+\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lrrrrr}
+\toprule
+& Child's & Adult's & \multicolumn{3}{c}{Loss without children's farm work} \\
+\cmidrule(lr){4-6}
+& day & day & Crop output & Consumption & Per farm \\
+& (MWK) & (MWK) & (percent) & (percent) & (MWK) \\
+\midrule
+Baseline controls & 590 & 787 & 6.2 & 1.1 & 35{,}187 \\
+ & [408, 751] & [601, 993] & [4.3, 7.9] & [0.8, 1.4] & [24{,}403, 44{,}600] \\
+\rowsep
+Flexible controls & 544 & 837 & 5.7 & 1.0 & 32{,}364 \\
+ & [384, 735] & [637, 1{,}024] & [4.1, 7.7] & [0.7, 1.4] & [22{,}903, 43{,}483] \\
+\rowsep
+Schooling of adults added & 568 & 437 & 6.2 & 1.1 & 35{,}156 \\
+ & [400, 741] & [230, 638] & [4.4, 8.1] & [0.8, 1.5] & [24{,}571, 45{,}890] \\
+\rowsep
+Boosted trees & 627 & 545 & 6.8 & 1.2 & 38{,}282 \\
+ & [453, 804] & [309, 773] & [4.9, 8.7] & [0.9, 1.6] & [27{,}679, 49{,}009] \\
+\rowsep
+Own children of the head & 444 & 808 & 4.7 & 0.8 & 26{,}449 \\
+ & [262, 641] & [609, 997] & [2.8, 6.8] & [0.5, 1.2] & [15{,}641, 38{,}101] \\
+\rowsep
+Fertiliser held constant & 344 & 491 & 3.7 & 0.7 & 20{,}937 \\
+ & [187, 510] & [304, 671] & [2.0, 5.5] & [0.4, 1.0] & [11{,}322, 31{,}203] \\
+\rowsep
+Boosted trees, also inputs and crops & 304 & 304 & 3.4 & 0.6 & 18{,}989 \\
+ & [142, 468] & [95, 520] & [1.5, 5.2] & [0.3, 0.9] & [8{,}707, 29{,}494] \\
+\midrule
+Reported days taken as exact & 196 & 1{,}080 & 2.1 & 0.4 & 11{,}734 \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}\parbox{\linewidth}{\footnotesize \textit{Notes:} Farms on which children work, all rounds, MWK of 2024. Value of a day at the median farm. In brackets, 95\% confidence intervals for each quantity, from all pairs of $\theta$ and $\beta$ whose objective lies within 3.84 of the minimum.}
+\end{table}

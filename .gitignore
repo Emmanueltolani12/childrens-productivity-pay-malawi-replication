@@ -1,0 +1,9 @@
+output/
+logs/
+*.rds
+*.dta
+*.gpkg
+*.parquet
+.Rhistory
+.RData
+.Rproj.user/

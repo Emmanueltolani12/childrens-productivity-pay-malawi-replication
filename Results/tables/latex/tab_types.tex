@@ -1,0 +1,41 @@
+\begin{table}
+\centering
+\caption{Crop output and one more child aged 10--17, by type of farm}\label{tab:types}
+\footnotesize
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{2}{c}{Regression} & \multicolumn{2}{c}{Causal forest} & Days of & Farms \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+& Effect & (s.e.) & Effect & (s.e.) & children & \\
+\midrule
+All farms &  &  & 0.030\textsuperscript{***} & (0.006) &  & 37{,}266 \\
+\rowsep
+None of the crops below & 0.024\textsuperscript{**} & (0.010) & 0.027\textsuperscript{**} & (0.011) & 12 & 11{,}203 \\
+\rowsep
+Tobacco grown & 0.038\textsuperscript{***} & (0.013) & 0.061\textsuperscript{***} & (0.022) & 32 & 2{,}607 \\
+\rowsep
+Groundnut grown & 0.033\textsuperscript{***} & (0.009) & 0.032\textsuperscript{***} & (0.010) & 26 & 8{,}024 \\
+\rowsep
+Soya grown & 0.023\textsuperscript{*} & (0.014) & 0.009 & (0.020) & 25 & 3{,}817 \\
+\rowsep
+Pigeonpea grown & 0.020\textsuperscript{**} & (0.008) & 0.028\textsuperscript{***} & (0.009) & 20 & 10{,}974 \\
+\rowsep
+Rice grown & 0.040\textsuperscript{**} & (0.018) & 0.018 & (0.020) & 24 & 2{,}107 \\
+\rowsep
+Cotton grown & 0.066\textsuperscript{*} & (0.039) & 0.063\textsuperscript{*} & (0.037) & 32 & 596 \\
+\rowsep
+Smaller farms & 0.020\textsuperscript{***} & (0.007) & 0.016 & (0.012) & 12 & 21{,}898 \\
+\rowsep
+Larger farms & 0.030\textsuperscript{***} & (0.007) & 0.036\textsuperscript{***} & (0.009) & 28 & 15{,}024 \\
+\rowsep
+Head is a woman & 0.025\textsuperscript{***} & (0.009) & 0.029\textsuperscript{***} & (0.009) & 23 & 10{,}931 \\
+\rowsep
+Head is a man & 0.027\textsuperscript{***} & (0.006) & 0.030\textsuperscript{***} & (0.007) & 17 & 26{,}020 \\
+\rowsep
+North and centre & 0.026\textsuperscript{***} & (0.006) &  &  & 19 & 19{,}441 \\
+\rowsep
+South & 0.026\textsuperscript{***} & (0.007) & 0.029\textsuperscript{***} & (0.008) & 19 & 17{,}772 \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}\parbox{\linewidth}{\footnotesize \textit{Notes:} Log crop output, separate regressions with the controls of \tabref{tab:members}; forest estimates are averages of a causal forest with 1,000 trees. Some groups were estimated with one method only. The last column counts the farms of the regression, if there is one. Smaller farms have less than 0.6 hectares. In the forest, they are the lowest third by area and larger farms the highest. Standard errors clustered by enumeration area. *~$p<0.10$, **~$p<0.05$, ***~$p<0.01$.}
+\end{table}

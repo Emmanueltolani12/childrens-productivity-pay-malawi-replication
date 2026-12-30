@@ -1,0 +1,10 @@
+variable,records,of,rule
+measured area above 4 ha and ten times the estimate,32,97283,estimate used
+plot above 20 ha,2,97283,missing
+harvest quantity without a unit factor,4210,146391,plot value missing
+harvest quantity not reported,719,158243,plot value missing
+harvest above a physical limit,415,142181,plot value missing
+crop without a price in the round,0,141766,plot value missing
+days of hired or exchanged work above 150,146,65839,missing
+hired work reported as total and in parts,10094,28334,total used
+"fertiliser on a plot above 1,000 kg",106,51035,missing

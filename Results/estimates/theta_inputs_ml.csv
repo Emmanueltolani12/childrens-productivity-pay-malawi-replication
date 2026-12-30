@@ -1,0 +1,2 @@
+spec,theta,lo,hi,beta,J,df,p,n
+"boosted trees, inputs and crops",1,0.45,3,0.116848084552884,3.09366508593579,4,0.542274962169243,37266

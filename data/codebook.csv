@@ -1,0 +1,316 @@
+file,variable,description,type,records,missing
+clean/farms.rds,s,"Survey round: cs = Integrated Household Survey cross-section, ph = Integrated Household Panel Survey, two digits = first year of fieldwork",character,37295,0
+clean/farms.rds,hid,Household identifier of the round,character,37295,0
+clean/farms.rds,ea,Enumeration area,character,37295,0
+clean/farms.rds,eas,Enumeration area by round,character,37295,0
+clean/farms.rds,year,First year of fieldwork,integer,37295,0
+clean/farms.rds,y,"Value of the harvest, current MWK",numeric,37295,0
+clean/farms.rds,ha,"Cropped area, hectares",numeric,37295,0
+clean/farms.rds,dkid,Days of household members under 18,numeric,37295,0
+clean/farms.rds,d59,Days of members under 10,numeric,37295,0
+clean/farms.rds,d1013,Days of members aged 10-13,numeric,37295,0
+clean/farms.rds,d1417,Days of members aged 14-17,numeric,37295,0
+clean/farms.rds,dad,Days of household members aged 18 and over,numeric,37295,0
+clean/farms.rds,hired,Days of hired and exchanged workers,numeric,37295,0
+clean/farms.rds,hkids,Days of hired children,numeric,37295,0
+clean/farms.rds,fkg,Fertiliser in kilograms,numeric,37295,57
+clean/farms.rds,np,Number of plots,integer,37295,0
+clean/farms.rds,meas,Share of plots measured by satellite positioning,numeric,37295,0
+clean/farms.rds,ha_maize,Hectares under maize,numeric,37295,0
+clean/farms.rds,ha_tobacco,Hectares under tobacco,numeric,37295,0
+clean/farms.rds,ha_groundnut,Hectares under groundnut,numeric,37295,0
+clean/farms.rds,ha_soya,Hectares under soya,numeric,37295,0
+clean/farms.rds,ha_pigeonpea,Hectares under pigeonpea,numeric,37295,0
+clean/farms.rds,ha_cotton,Hectares under cotton,numeric,37295,0
+clean/farms.rds,ha_rice,Hectares under rice,numeric,37295,0
+clean/farms.rds,ha_beans,Hectares under beans,numeric,37295,0
+clean/farms.rds,ha_sunflower,Hectares under sunflower,numeric,37295,0
+clean/farms.rds,ha_sugarcane,Hectares under sugarcane,numeric,37295,0
+clean/farms.rds,b59,Boys aged 5-9,integer,37295,0
+clean/farms.rds,g59,Girls aged 5-9,integer,37295,0
+clean/farms.rds,b1,Boys aged 10-13,integer,37295,0
+clean/farms.rds,g1,Girls aged 10-13,integer,37295,0
+clean/farms.rds,b2,Boys aged 14-17,integer,37295,0
+clean/farms.rds,g2,Girls aged 14-17,integer,37295,0
+clean/farms.rds,am,Men aged 18-64,integer,37295,0
+clean/farms.rds,af,Women aged 18-64,integer,37295,0
+clean/farms.rds,ol,Members aged 65 and over,integer,37295,0
+clean/farms.rds,k4,Members aged 0-4,integer,37295,0
+clean/farms.rds,school,Children aged 10-17 at school,integer,37295,0
+clean/farms.rds,base,Household of 2010 to which a panel household belongs,character,37295,30211
+clean/farms.rds,line,Continuing household in the panel; a household that split off is a new one,character,37295,30211
+clean/farms.rds,district,District code,numeric,37295,0
+clean/farms.rds,region,"1 north, 2 centre, 3 south",integer,37295,0
+clean/farms.rds,wgt,Survey weight,numeric,37295,0
+clean/farms.rds,im,Month of interview,numeric,37295,0
+clean/farms.rds,iy,Year of interview,numeric,37295,0
+clean/farms.rds,hage,Age of the head,numeric,37295,0
+clean/farms.rds,hfem,1 = head is a woman,integer,37295,0
+clean/farms.rds,hgrade,Highest class of the head,numeric,37295,19
+clean/farms.rds,cons24,"Household consumption per year, MWK of 2024",numeric,37295,0
+clean/farms.rds,size,Household members,integer,37295,0
+clean/farms.rds,poor,1 = below the national poverty line,numeric,37295,13619
+clean/farms.rds,defl,Price level relative to the 2024 round,numeric,37295,0
+clean/farms.rds,z0,"Rainfall of the last completed season, standard deviations from 1982-2009",numeric,37295,457
+clean/farms.rds,ly,Log value of the harvest,numeric,37295,0
+clean/farms.rds,lha,Log area,numeric,37295,0
+clean/farms.rds,lf,Log of one plus fertiliser in kilograms,numeric,37295,57
+clean/farms.rds,nof,1 = no fertiliser,integer,37295,57
+clean/farms.rds,hg,"Schooling of the head in classes, 99 = missing",factor,37295,0
+clean/farms.rds,yr,"Value of the harvest, MWK of 2024, highest 0.5 percent set to the 99.5th percentile",numeric,37295,0
+clean/plots_est.rds,s,"Survey round: cs = Integrated Household Survey cross-section, ph = Integrated Household Panel Survey, two digits = first year of fieldwork",character,71342,0
+clean/plots_est.rds,hid,Household identifier of the round,character,71342,0
+clean/plots_est.rds,plot,Plot identifier,character,71342,0
+clean/plots_est.rds,y,"Value of the harvest, current MWK",numeric,71342,0
+clean/plots_est.rds,kg,Harvest in kilograms,numeric,71342,0
+clean/plots_est.rds,main,Crop with the largest share of the plot,character,71342,0
+clean/plots_est.rds,shmain,Share of the main crop,numeric,71342,0
+clean/plots_est.rds,c_beans,Share of the plot under beans,numeric,71342,0
+clean/plots_est.rds,c_cotton,Share of the plot under cotton,numeric,71342,0
+clean/plots_est.rds,c_groundnut,Share of the plot under groundnut,numeric,71342,0
+clean/plots_est.rds,c_maize,Share of the plot under maize,numeric,71342,0
+clean/plots_est.rds,c_other,Share of the plot under other crops,numeric,71342,0
+clean/plots_est.rds,c_pigeonpea,Share of the plot under pigeonpea,numeric,71342,0
+clean/plots_est.rds,c_potato,Share of the plot under potato,numeric,71342,0
+clean/plots_est.rds,c_rice,Share of the plot under rice,numeric,71342,0
+clean/plots_est.rds,c_sorghum_millet,Share of the plot under sorghum and millet,numeric,71342,0
+clean/plots_est.rds,c_soya,Share of the plot under soya,numeric,71342,0
+clean/plots_est.rds,c_sugarcane,Share of the plot under sugarcane,numeric,71342,0
+clean/plots_est.rds,c_sunflower,Share of the plot under sunflower,numeric,71342,0
+clean/plots_est.rds,c_tobacco,Share of the plot under tobacco,numeric,71342,0
+clean/plots_est.rds,c_vegetables,Share of the plot under vegetables,numeric,71342,0
+clean/plots_est.rds,ha,"Cropped area, hectares",numeric,71342,0
+clean/plots_est.rds,measured,1 = area measured by satellite positioning,integer,71342,0
+clean/plots_est.rds,d59,Days of members under 10,numeric,71342,0
+clean/plots_est.rds,d1013,Days of members aged 10-13,numeric,71342,0
+clean/plots_est.rds,d1417,Days of members aged 14-17,numeric,71342,0
+clean/plots_est.rds,dm,Days of men of the household,numeric,71342,0
+clean/plots_est.rds,df,Days of women of the household,numeric,71342,0
+clean/plots_est.rds,had,Hours of adults,numeric,71342,0
+clean/plots_est.rds,dkid,Days of household members under 18,numeric,71342,0
+clean/plots_est.rds,dad,Days of household members aged 18 and over,numeric,71342,0
+clean/plots_est.rds,ex,Days of exchanged workers,numeric,71342,0
+clean/plots_est.rds,fert,1 = inorganic fertiliser,integer,71342,16
+clean/plots_est.rds,org,1 = manure or other organic fertiliser,numeric,71342,0
+clean/plots_est.rds,soil,"Soil type: 1 sandy, 2 between, 3 clay, 4 other, 9 missing",numeric,71342,0
+clean/plots_est.rds,soilq,"Soil quality as reported: 1 good, 2 fair, 3 poor, 9 missing",numeric,71342,0
+clean/plots_est.rds,fkg,Fertiliser in kilograms,numeric,71342,62
+clean/plots_est.rds,pest,1 = pesticide or herbicide,numeric,71342,0
+clean/plots_est.rds,year,First year of fieldwork,integer,71342,0
+clean/plots_est.rds,ea,Enumeration area,character,71342,0
+clean/plots_est.rds,district,District code,numeric,71342,0
+clean/plots_est.rds,region,"1 north, 2 centre, 3 south",integer,71342,0
+clean/plots_est.rds,rural,1 = rural,integer,71342,0
+clean/plots_est.rds,wgt,Survey weight,numeric,71342,0
+clean/plots_est.rds,base,Household of 2010 to which a panel household belongs,character,71342,56123
+clean/plots_est.rds,k1013,Members aged 10-13,integer,71342,0
+clean/plots_est.rds,k1417,Members aged 14-17,integer,71342,0
+clean/plots_est.rds,k59,Members aged 5-9,integer,71342,0
+clean/plots_est.rds,adults,Members aged 18-64,integer,71342,0
+clean/plots_est.rds,crops,1 = household has plots in the rainy season,integer,71342,0
+clean/plots_est.rds,hired,Days of hired and exchanged workers,numeric,71342,0
+clean/plots_est.rds,hkids,Days of hired children,numeric,71342,0
+clean/plots_est.rds,ly,Log value of the harvest,numeric,71342,0
+clean/plots_est.rds,lha,Log area,numeric,71342,0
+clean/plots_est.rds,lf,Log of one plus fertiliser in kilograms,numeric,71342,62
+clean/plots_est.rds,nof,1 = no fertiliser,integer,71342,62
+clean/plots_est.rds,hs,Household by round,character,71342,0
+clean/plots_est.rds,eas,Enumeration area by round,character,71342,0
+clean/plots_est.rds,nplots,Number of plots of the household,integer,71342,0
+clean/plots_hired.rds,s,"Survey round: cs = Integrated Household Survey cross-section, ph = Integrated Household Panel Survey, two digits = first year of fieldwork",character,97257,0
+clean/plots_hired.rds,hid,Household identifier of the round,character,97257,0
+clean/plots_hired.rds,plot,Plot identifier,character,97257,0
+clean/plots_hired.rds,hd46_1,"Days of hired men, question ag_d46 (all activities other than harvest, or total)",numeric,97257,29264
+clean/plots_hired.rds,hw46_1,"Daily pay of hired men, current MWK, question ag_d46 (all activities other than harvest, or total)",numeric,97257,87193
+clean/plots_hired.rds,hd47_1,"Days of hired men, question ag_d47 (activities other than harvest)",numeric,97257,21594
+clean/plots_hired.rds,hw47_1,"Daily pay of hired men, current MWK, question ag_d47 (activities other than harvest)",numeric,97257,86254
+clean/plots_hired.rds,hd48_1,"Days of hired men, question ag_d48 (harvest)",numeric,97257,17328
+clean/plots_hired.rds,hw48_1,"Daily pay of hired men, current MWK, question ag_d48 (harvest)",numeric,97257,91673
+clean/plots_hired.rds,hd46_2,"Days of hired women, question ag_d46 (all activities other than harvest, or total)",numeric,97257,29289
+clean/plots_hired.rds,hw46_2,"Daily pay of hired women, current MWK, question ag_d46 (all activities other than harvest, or total)",numeric,97257,91978
+clean/plots_hired.rds,hd47_2,"Days of hired women, question ag_d47 (activities other than harvest)",numeric,97257,21663
+clean/plots_hired.rds,hw47_2,"Daily pay of hired women, current MWK, question ag_d47 (activities other than harvest)",numeric,97257,91771
+clean/plots_hired.rds,hd48_2,"Days of hired women, question ag_d48 (harvest)",numeric,97257,17313
+clean/plots_hired.rds,hw48_2,"Daily pay of hired women, current MWK, question ag_d48 (harvest)",numeric,97257,92049
+clean/plots_hired.rds,hd46_3,"Days of hired children, question ag_d46 (all activities other than harvest, or total)",numeric,97257,29316
+clean/plots_hired.rds,hw46_3,"Daily pay of hired children, current MWK, question ag_d46 (all activities other than harvest, or total)",numeric,97257,96469
+clean/plots_hired.rds,hd47_3,"Days of hired children, question ag_d47 (activities other than harvest)",numeric,97257,21690
+clean/plots_hired.rds,hw47_3,"Daily pay of hired children, current MWK, question ag_d47 (activities other than harvest)",numeric,97257,96370
+clean/plots_hired.rds,hd48_3,"Days of hired children, question ag_d48 (harvest)",numeric,97257,17368
+clean/plots_hired.rds,hw48_3,"Daily pay of hired children, current MWK, question ag_d48 (harvest)",numeric,97257,96690
+clean/labour.rds,s,"Survey round: cs = Integrated Household Survey cross-section, ph = Integrated Household Panel Survey, two digits = first year of fieldwork",character,601308,0
+clean/labour.rds,hid,Household identifier of the round,character,601308,0
+clean/labour.rds,id,Number of the person in the household roster,numeric,601308,0
+clean/labour.rds,plot,Plot identifier,character,601308,0
+clean/labour.rds,act,"Task: 42 land preparation and planting, 43 weeding and other, 44 harvest",numeric,601308,0
+clean/labour.rds,dw,Days per week,numeric,601308,0
+clean/labour.rds,hd,Hours per day,numeric,601308,0
+clean/labour.rds,year,First year of fieldwork,integer,601308,0
+clean/labour.rds,p,Person identifier that links panel rounds,character,601308,0
+clean/labour.rds,age,Age in years,numeric,601308,0
+clean/labour.rds,female,1 = female,integer,601308,0
+clean/labour.rds,grp,Age group,factor,601308,0
+clean/labour.rds,days,Days (weeks x days per week),numeric,601308,0
+clean/labour.rds,hrs,Hours (days x hours per day),numeric,601308,0
+clean/persons.rds,s,"Survey round: cs = Integrated Household Survey cross-section, ph = Integrated Household Panel Survey, two digits = first year of fieldwork",character,290371,0
+clean/persons.rds,hid,Household identifier of the round,character,290371,0
+clean/persons.rds,id,Number of the person in the household roster,numeric,290371,0
+clean/persons.rds,p,Person identifier that links panel rounds,character,290371,0
+clean/persons.rds,sex,"1 male, 2 female",numeric,290371,0
+clean/persons.rds,rel,"Relation to the head (1 head, 2 spouse, 3 child, 4 grandchild)",numeric,290371,5
+clean/persons.rds,age,Age in years,numeric,290371,4
+clean/persons.rds,dad,Days of household members aged 18 and over,numeric,290371,36
+clean/persons.rds,start,Age at which school was started,numeric,290371,89933
+clean/persons.rds,last,Last class attended,integer,290371,75228
+clean/persons.rds,ill,"1 = ill or injured, last two weeks",integer,290371,16023
+clean/persons.rds,stop,1 = illness stopped normal activities,integer,290371,280442
+clean/persons.rds,h_water,Hours yesterday fetching water,numeric,290371,42276
+clean/persons.rds,h_wood,Hours yesterday collecting firewood,numeric,290371,42214
+clean/persons.rds,h_farm1,"Farm hours, last seven days (single question of 2010 and 2013)",numeric,290371,214159
+clean/persons.rds,h_crop,"Crop hours, last seven days",numeric,290371,118402
+clean/persons.rds,h_live,"Livestock hours, last seven days",numeric,290371,118412
+clean/persons.rds,h_fish,"Fishing hours, last seven days",numeric,290371,118404
+clean/persons.rds,h_run,"Hours running a family business, last seven days",numeric,290371,42201
+clean/persons.rds,h_help,"Hours helping in a family business, last seven days",numeric,290371,42189
+clean/persons.rds,h_gan,"Hours of casual work (ganyu), last seven days",numeric,290371,42206
+clean/persons.rds,h_wage,"Hours of wage work, last seven days",numeric,290371,42210
+clean/persons.rds,h_app,"Hours as apprentice, last seven days",numeric,290371,42193
+clean/persons.rds,y_gan,"1 = casual work, last 12 months",integer,290371,42044
+clean/persons.rds,g_pay,"Usual pay for a day of casual work, current MWK",numeric,290371,220828
+clean/persons.rds,g_day,Usual days per week of casual work in the months with casual work,numeric,290371,220892
+clean/persons.rds,year,First year of fieldwork,integer,290371,0
+clean/persons.rds,female,1 = female,integer,290371,0
+clean/persons.rds,panel,1 = panel survey,integer,290371,0
+clean/persons.rds,gan_days,"Days of casual work, last 12 months",numeric,290371,42371
+clean/persons.rds,grade,Highest class completed or attended,numeric,290371,42112
+clean/persons.rds,attend,1 = attends school,integer,290371,42185
+clean/persons.rds,orphan,1 = a parent has died,integer,290371,48
+clean/persons.rds,dadhere,1 = father lives in the household,integer,290371,0
+clean/persons.rds,mumhere,1 = mother lives in the household,integer,290371,0
+clean/persons.rds,sdays,"Days on the household's plots, last completed rainy season",numeric,290371,15495
+clean/persons.rds,crops,1 = household has plots in the rainy season,integer,290371,0
+clean/households.rds,s,"Survey round: cs = Integrated Household Survey cross-section, ph = Integrated Household Panel Survey, two digits = first year of fieldwork",character,64341,0
+clean/households.rds,hid,Household identifier of the round,character,64341,0
+clean/households.rds,year,First year of fieldwork,integer,64341,0
+clean/households.rds,ea,Enumeration area,character,64341,0
+clean/households.rds,district,District code,numeric,64341,0
+clean/households.rds,rural,1 = rural,integer,64341,0
+clean/households.rds,wgt,Survey weight,numeric,64341,0
+clean/households.rds,im,Month of interview,numeric,64341,0
+clean/households.rds,iy,Year of interview,numeric,64341,0
+clean/households.rds,region,"1 north, 2 centre, 3 south",integer,64341,0
+clean/households.rds,cons,"Household consumption per year, real within the round, MWK",numeric,64341,0
+clean/households.rds,poor,1 = below the national poverty line,numeric,64341,27958
+clean/households.rds,base,Household of 2010 to which a panel household belongs,character,64341,48650
+clean/households.rds,season,Year in which the last completed rainy season ended (households); 1 = worked on the plots in that season (children),numeric,64341,0
+clean/households.rds,z0,"Rainfall of the last completed season, standard deviations from 1982-2009",numeric,64341,1741
+clean/households.rds,size,Household members,integer,64341,0
+clean/households.rds,k04,Members aged 0-4,integer,64341,0
+clean/households.rds,k59,Members aged 5-9,integer,64341,0
+clean/households.rds,k1013,Members aged 10-13,integer,64341,0
+clean/households.rds,k1417,Members aged 14-17,integer,64341,0
+clean/households.rds,adults,Members aged 18-64,integer,64341,0
+clean/households.rds,old,Members aged 65 and over,integer,64341,0
+clean/households.rds,crops,1 = household has plots in the rainy season,integer,64341,0
+clean/households.rds,hfem,1 = head is a woman,integer,64341,126
+clean/households.rds,hage,Age of the head,numeric,64341,127
+clean/households.rds,hgrade,Highest class of the head,numeric,64341,161
+clean/households.rds,panel,1 = panel survey,integer,64341,0
+clean/households.rds,gr_beans,1 = household grows beans,integer,64341,0
+clean/households.rds,gr_cotton,1 = household grows cotton,integer,64341,0
+clean/households.rds,gr_groundnut,1 = household grows groundnut,integer,64341,0
+clean/households.rds,gr_maize,1 = household grows maize,integer,64341,0
+clean/households.rds,gr_pigeonpea,1 = household grows pigeonpea,integer,64341,0
+clean/households.rds,gr_rice,1 = household grows rice,integer,64341,0
+clean/households.rds,gr_soya,1 = household grows soya,integer,64341,0
+clean/households.rds,gr_sugarcane,1 = household grows sugarcane,integer,64341,0
+clean/households.rds,gr_sunflower,1 = household grows sunflower,integer,64341,0
+clean/households.rds,gr_tobacco,1 = household grows tobacco,integer,64341,0
+clean/households.rds,ha,"Cropped area, hectares",numeric,64341,372
+clean/households.rds,output,"Value of harvests in the rainy season, current MWK",numeric,64341,16312
+clean/households.rds,hire,1 = hired labour,integer,64341,0
+clean/households.rds,adgrade,Highest class among adults,numeric,64341,92
+clean/households.rds,noland,1 = no crops grown,integer,64341,0
+clean/households.rds,lland,Log cropped area,numeric,64341,0
+clean/households.rds,eas,Enumeration area by round,character,64341,0
+clean/households.rds,dupl,1 = household that is in a cross-section and in the panel round of the same year,integer,64341,0
+clean/households.rds,line,Continuing household in the panel; a household that split off is a new one,character,64341,48650
+clean/households.rds,cpi,Consumer price index of the interview month,numeric,64341,0
+clean/households.rds,defl,Price level relative to the 2024 round,numeric,64341,0
+clean/households.rds,cons24,"Household consumption per year, MWK of 2024",numeric,64341,0
+clean/households.rds,lcons,"Log consumption per person, MWK of 2024",numeric,64341,0
+clean/children.rds,s,"Survey round: cs = Integrated Household Survey cross-section, ph = Integrated Household Panel Survey, two digits = first year of fieldwork",character,106061,0
+clean/children.rds,hid,Household identifier of the round,character,106061,0
+clean/children.rds,id,Number of the person in the household roster,numeric,106061,0
+clean/children.rds,p,Person identifier that links panel rounds,character,106061,0
+clean/children.rds,rel,"Relation to the head (1 head, 2 spouse, 3 child, 4 grandchild)",numeric,106061,1
+clean/children.rds,age,Age in years,numeric,106061,0
+clean/children.rds,female,1 = female,integer,106061,0
+clean/children.rds,grade,Highest class completed or attended,numeric,106061,396
+clean/children.rds,attend,1 = attends school,integer,106061,429
+clean/children.rds,orphan,1 = a parent has died,integer,106061,16
+clean/children.rds,dadhere,1 = father lives in the household,integer,106061,0
+clean/children.rds,mumhere,1 = mother lives in the household,integer,106061,0
+clean/children.rds,h_crop,"Crop hours, last seven days",numeric,106061,33739
+clean/children.rds,h_live,"Livestock hours, last seven days",numeric,106061,33741
+clean/children.rds,h_fish,"Fishing hours, last seven days",numeric,106061,33739
+clean/children.rds,y_gan,"1 = casual work, last 12 months",integer,106061,312
+clean/children.rds,gan_days,"Days of casual work, last 12 months",numeric,106061,347
+clean/children.rds,g_pay,"Usual pay for a day of casual work, current MWK",numeric,106061,93702
+clean/children.rds,sdays,"Days on the household's plots, last completed rainy season",numeric,106061,5650
+clean/children.rds,ill,"1 = ill or injured, last two weeks",integer,106061,4983
+clean/children.rds,stop,1 = illness stopped normal activities,integer,106061,102538
+clean/children.rds,year,First year of fieldwork,integer,106061,0
+clean/children.rds,ea,Enumeration area,character,106061,0
+clean/children.rds,district,District code,numeric,106061,0
+clean/children.rds,rural,1 = rural,integer,106061,0
+clean/children.rds,wgt,Survey weight,numeric,106061,0
+clean/children.rds,im,Month of interview,numeric,106061,0
+clean/children.rds,iy,Year of interview,numeric,106061,0
+clean/children.rds,region,"1 north, 2 centre, 3 south",integer,106061,0
+clean/children.rds,cons,"Household consumption per year, real within the round, MWK",numeric,106061,0
+clean/children.rds,poor,1 = below the national poverty line,numeric,106061,47262
+clean/children.rds,base,Household of 2010 to which a panel household belongs,character,106061,79544
+clean/children.rds,season,Year in which the last completed rainy season ended (households); 1 = worked on the plots in that season (children),integer,106061,5650
+clean/children.rds,z0,"Rainfall of the last completed season, standard deviations from 1982-2009",numeric,106061,2731
+clean/children.rds,size,Household members,integer,106061,0
+clean/children.rds,k04,Members aged 0-4,integer,106061,0
+clean/children.rds,k59,Members aged 5-9,integer,106061,0
+clean/children.rds,k1013,Members aged 10-13,integer,106061,0
+clean/children.rds,k1417,Members aged 14-17,integer,106061,0
+clean/children.rds,adults,Members aged 18-64,integer,106061,0
+clean/children.rds,old,Members aged 65 and over,integer,106061,0
+clean/children.rds,crops,1 = household has plots in the rainy season,integer,106061,0
+clean/children.rds,hfem,1 = head is a woman,integer,106061,196
+clean/children.rds,hage,Age of the head,numeric,106061,196
+clean/children.rds,hgrade,Highest class of the head,numeric,106061,268
+clean/children.rds,panel,1 = panel survey,integer,106061,0
+clean/children.rds,gr_beans,1 = household grows beans,integer,106061,0
+clean/children.rds,gr_cotton,1 = household grows cotton,integer,106061,0
+clean/children.rds,gr_groundnut,1 = household grows groundnut,integer,106061,0
+clean/children.rds,gr_maize,1 = household grows maize,integer,106061,0
+clean/children.rds,gr_pigeonpea,1 = household grows pigeonpea,integer,106061,0
+clean/children.rds,gr_rice,1 = household grows rice,integer,106061,0
+clean/children.rds,gr_soya,1 = household grows soya,integer,106061,0
+clean/children.rds,gr_sugarcane,1 = household grows sugarcane,integer,106061,0
+clean/children.rds,gr_sunflower,1 = household grows sunflower,integer,106061,0
+clean/children.rds,gr_tobacco,1 = household grows tobacco,integer,106061,0
+clean/children.rds,ha,"Cropped area, hectares",numeric,106061,629
+clean/children.rds,output,"Value of harvests in the rainy season, current MWK",numeric,106061,20775
+clean/children.rds,hire,1 = hired labour,integer,106061,0
+clean/children.rds,adgrade,Highest class among adults,numeric,106061,168
+clean/children.rds,noland,1 = no crops grown,integer,106061,0
+clean/children.rds,lland,Log cropped area,numeric,106061,0
+clean/children.rds,eas,Enumeration area by round,character,106061,0
+clean/children.rds,dupl,1 = household that is in a cross-section and in the panel round of the same year,integer,106061,0
+clean/children.rds,line,Continuing household in the panel; a household that split off is a new one,character,106061,79544
+clean/children.rds,cpi,Consumer price index of the interview month,numeric,106061,0
+clean/children.rds,defl,Price level relative to the 2024 round,numeric,106061,0
+clean/children.rds,cons24,"Household consumption per year, MWK of 2024",numeric,106061,0
+clean/children.rds,lcons,"Log consumption per person, MWK of 2024",numeric,106061,0
+clean/children.rds,farm,"1 = farm work, last seven days",integer,106061,89
+clean/programmes.rds,s,"Survey round: cs = Integrated Household Survey cross-section, ph = Integrated Household Panel Survey, two digits = first year of fieldwork",character,64341,0
+clean/programmes.rds,hid,Household identifier of the round,character,64341,0
+clean/programmes.rds,sct,Household received the government cash transfer (Mtukula Pakhomo) in the last 12 months,integer,64341,0
+clean/programmes.rds,works,"Household took part in public works, food for work or cash for work in the last 12 months",integer,64341,0
+clean/programmes.rds,coupon,Household received a coupon for fertiliser or seed in the last completed rainy season (panel rounds),integer,64341,52222

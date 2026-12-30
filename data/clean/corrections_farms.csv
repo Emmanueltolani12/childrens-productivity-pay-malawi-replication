@@ -1,0 +1,7 @@
+variable,records,of,rule
+farms of the 2010 panel households,2225,44921,left out: harvest work not usable
+farms in the 2024 panel and cross-section,524,44921,counted once
+farm without a plot with value and area,1365,39947,left out
+farm with some plots without value or area,2458,39947,other plots used
+farm with zero or missing output,950,38562,not in the production sample
+farm without adult family work,275,37612,not in the production sample

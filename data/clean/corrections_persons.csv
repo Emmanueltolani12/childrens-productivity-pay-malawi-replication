@@ -1,0 +1,26 @@
+variable,records,of,rule
+person left or died between visits,1079,291463,dropped
+age missing,13,290384,dropped
+age above 110,4,290371,missing
+seven-day hours h_live,6,171965,above 112 (16 hours a day): missing
+seven-day hours h_fish,2,171969,above 112 (16 hours a day): missing
+seven-day hours h_run,2,248172,above 112 (16 hours a day): missing
+seven-day hours h_gan,3,248168,above 112 (16 hours a day): missing
+seven-day hours h_wage,15,248176,above 112 (16 hours a day): missing
+hours yesterday h_water,1,248096,above 16: missing
+hours yesterday h_wood,3,248160,above 16: missing
+"seven-day hours, all sectors",160,248182,sum above 112: missing
+ganyu g_day,4,69483,above 7 : missing
+"attending school missing, ages 5-17",429,106931,kept missing
+harvest work of 2010 panel households,21037,678974,dropped: recorded for other households
+"listed worker with no weeks, days, hours",52485,657937,no work in that activity
+worker code 0,12,605452,dropped
+same worker twice in one activity,2113,605440,first kept
+season work wk,41,603327,weeks above 26: replaced
+season work dw,2085,603327,days a week above 7: replaced
+season work hd,1059,603327,hours a day above 16: replaced
+worker not in the roster,2019,603327,dropped
+season work wk,142,601308,"median of round, activity and age group"
+season work dw,2216,601308,"median of round, activity and age group"
+season work hd,1238,601308,"median of round, activity and age group"
+season days of one person above 200,544,131391,scaled to 200

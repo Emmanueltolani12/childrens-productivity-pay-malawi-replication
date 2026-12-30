@@ -1,0 +1,24 @@
+\begin{table}
+\centering
+\caption{Estimates with errors in the reported days, simulated farms}\label{tab:reporting}
+\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrr}
+\toprule
+& \multicolumn{2}{c}{Household members} & Least & Total need & Interval holds \\
+\cmidrule(lr){2-3}
+& Median & 10th--90th & squares, & (percent of & the true value \\
+Error in the reports & of $\theta$ & percentile & median & the truth) & (percent) \\
+\midrule
+None & 0.80 & 0.6--1.0 & 0.75 & 100 & 89 \\
+\rowsep
+Proportional errors, children and adults & 0.75 & 0.6--1.0 & 0.88 & 101 & 89 \\
+\rowsep
+Errors of 15 days, also where no child worked & 0.90 & 0.7--1.1 & 0.43 & 150 & 75 \\
+\rowsep
+Half of children's days reported & 1.50 & 1.2--1.9 & 1.50 & 100 & 9 \\
+\rowsep
+Children left out on 40 percent of farms & 1.60 & 1.2--2.0 & 0.60 & 101 & 12 \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}\parbox{\linewidth}{\footnotesize \textit{Notes:} The 37{,}266 farms of the main sample, 200 draws. Reported days are taken as true, output is built with $\theta=0.75$ and $\beta=0.28$ and the residuals of the estimate with a random sign for each enumeration area, and errors are added to the days. Proportional errors are log-normal with mean one and standard deviations of 0.7 (children) and 0.4 (adults) in logs; those of the third line are normal with a standard deviation of 15 days, and negative days are set to zero.}
+\end{table}
