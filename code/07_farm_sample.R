@@ -9,6 +9,8 @@
 source("code/00_setup.R")
 source("code/00_functions_theta.R")
 Z <- readRDS(file.path(CLEAN, "farms.rds"))
+# Days of work are incomplete in the 2019 round of the panel: this round is left out of all figures on days
+Z[, full := s != "ph19"]
 # Weighted mean, ignoring missing values
 wm <- function(x, w) sum(x * w, na.rm = TRUE) / sum(w[!is.na(x)])
 
@@ -21,15 +23,15 @@ D <- Z[,
     areas = uniqueN(ea),
     ha = wm(ha, wgt),
     out = wq(yr, wgt),
-    use = 100 * wm(dkid > 0, wgt),
-    dkid = wm(dkid, wgt),
-    dkid_use = wm(dkid[dkid > 0], wgt[dkid > 0]),
-    d59 = wm(d59, wgt),
-    d1013 = wm(d1013, wgt),
-    d1417 = wm(d1417, wgt),
-    dad = wm(dad, wgt),
-    hired = wm(hired, wgt),
-    anyh = 100 * wm(hired > 0, wgt),
+    use = 100 * wm(dkid[full] > 0, wgt[full]),
+    dkid = wm(dkid[full], wgt[full]),
+    dkid_use = wm(dkid[full & dkid > 0], wgt[full & dkid > 0]),
+    d59 = wm(d59[full], wgt[full]),
+    d1013 = wm(d1013[full], wgt[full]),
+    d1417 = wm(d1417[full], wgt[full]),
+    dad = wm(dad[full], wgt[full]),
+    hired = wm(hired[full], wgt[full]),
+    anyh = 100 * wm(hired[full] > 0, wgt[full]),
     k4 = wm(k4, wgt),
     k59 = wm(b59 + g59, wgt),
     k1 = wm(b1 + g1, wgt),
@@ -51,7 +53,7 @@ print(t(D))
 L <- readRDS(file.path(CLEAN, "labour.rds"))[days > 0 & hrs > 0 & age >= 5]
 L <- merge(L, Z[, .(s, hid, wgt)], by = c("s", "hid"))
 z <- data.table(
-  share = 100 * Z[, sum(wgt * dkid) / sum(wgt * (dkid + dad + hired))],
+  share = 100 * Z[full == TRUE, sum(wgt * dkid) / sum(wgt * (dkid + dad + hired))],
   hours_child = L[age < 18, sum(wgt * hrs) / sum(wgt * days)],
   hours_adult = L[age >= 18, sum(wgt * hrs) / sum(wgt * days)],
   seasons = nrow(Z)

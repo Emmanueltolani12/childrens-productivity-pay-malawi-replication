@@ -225,7 +225,8 @@ Z[, `:=`(
     fifelse(year == 2016, "B. 2016", "C. 2019 and 2024")
   )
 )]
-w <- Z[!is.na(NAME_1), .(value = 100 * sum(dkid * wgt) / sum((dkid + dad) * wgt)), .(NAME_1, pan)]
+# without the 2019 round of the panel, in which days of work are incomplete
+w <- Z[!is.na(NAME_1) & s != "ph19", .(value = 100 * sum(dkid * wgt) / sum((dkid + dad) * wgt)), .(NAME_1, pan)]
 print(summary(w$value))
 m <- maps(
   layers(),

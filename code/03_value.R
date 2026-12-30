@@ -73,7 +73,8 @@ fwrite(rep, file.path(EST, "days_by_age.csv"))
 # ------------------------------------------------------------------------------
 # Farms, theta, beta -> value of a child's day on each farm
 val <- function(d, t, b) t * b * d$yr / (d$dad + d$hired + t * d$dkid)
-d <- Z[dkid > 0]
+# without the 2019 round of the panel, in which days of work are incomplete
+d <- Z[dkid > 0 & s != "ph19"]
 V <- d[,
   {
     v <- val(.SD, th, be)

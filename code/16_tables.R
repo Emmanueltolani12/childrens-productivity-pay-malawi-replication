@@ -49,7 +49,7 @@ tab(
     "MID",
     r("Farms", "farms", 0)
   ),
-  "Weighted means, for output the weighted median. The panel column pools the rounds of 2013, 2016, 2019 and 2024. The households of 2010 that became the panel are left out. The estimates also leave out \\res{j_single} farms that are alone in their area and round.",
+  "Weighted means, for output the weighted median. The panel column pools the rounds of 2013, 2016, 2019 and 2024, for work without 2019 (\\appref{app:data}). The households of 2010 that became the panel are left out. The estimates also leave out \\res{j_single} farms that are alone in their area and round.",
   "\\footnotesize"
 )
 num("j_use", f(weighted.mean(D$use[1:4], c(1, 1, 1, 1)), 0))
@@ -307,7 +307,7 @@ tab(
       rd_("theta_rounds")[spec == "without the 2019 panel round"]
     )
   ),
-  "Estimates of \\eqnref{eq:gmm}. Intervals invert the GMM objective; the test is of the overidentifying restrictions. Moments are clustered by enumeration area.",
+  "Estimates of \\eqnref{eq:gmm}. Intervals invert the GMM objective; the test is of the overidentifying restrictions. Moments are clustered by enumeration area. Days of work are incomplete in the 2019 panel round (\\appref{app:data}).",
   "\\footnotesize"
 )
 # Store theta, its set, beta and p-value of one specification for the text
@@ -402,6 +402,7 @@ for (u in c("day", "hour")) for (g_ in c("k1", "k2")) {
   num(paste0(z, "_pct"), f(100 * x$ratio, 0))
   num(paste0(z, "_th"), f(100 * x$theta, 0))
 }
+num("pp_hour_k1_p3", f(x1("hour", "k1")$p_equal, 3))
 num("pp_day_both", f(x1("day", "k1")$p_both, 2))
 num("pp_hour_both", f(x1("hour", "k1")$p_both, 2))
 num("pp_J", f(x1("day", "k1")$p, 2))
@@ -656,7 +657,7 @@ tab(
     c("Poor (percent)", wy("pov0k")),
     c("\\quad without children's farm work", wy("pov1k"))
   ),
-  "Weighted medians. Values use the baseline estimate; in brackets, 95\\% intervals from 500 bootstrap samples of enumeration areas. Casual pay is from the cross-sections and, for 2013, the panel. Poverty at the national line in the cross-sections.",
+  "Weighted medians. Values use the baseline estimate and leave out the panel round of 2019; in brackets, 95\\% intervals from 500 bootstrap samples of enumeration areas. Casual pay is from the cross-sections and, for 2013, the panel. Poverty at the national line in the cross-sections.",
   "\\footnotesize"
 )
 for (i in seq_len(nrow(Y))) {
@@ -914,7 +915,7 @@ tab(
     sv("\\quad Survey weights in the estimation", "survey weights"),
     sv("\\quad Output not capped at consumption", "no cap")
   ),
-  "Farms on which children work, MWK of 2024 a season. Value of a day at the median farm. The last column gives families with a child aged 10--17 whose need is covered by MWK 25,000 for each such child. With imperfect substitutes $\\theta$ is not a ratio of days and is left out.",
+  "Farms on which children work, MWK of 2024 a season. Value of a day at the median farm. The last column gives families with a child aged 10--17 whose need is covered by MWK 25,000 for each such child. With imperfect substitutes, $\\theta$ is not a ratio of days and is left out.",
   "\\footnotesize\\setlength{\\tabcolsep}{4pt}"
 )
 for (z in list(c("child -1", "cm"), c("child 1", "cp"), c("member -1", "mm"), c("member 1", "mp"), c("elasticity 2", "e2"), c("elasticity 5", "e5"), c("adults replace 25", "r25"), c("adults replace 50", "r50"), c("soil, illness and schooling", "so"), c("survey weights", "wt"), c("no cap", "nc"), c("hired children", "hk"))) {
