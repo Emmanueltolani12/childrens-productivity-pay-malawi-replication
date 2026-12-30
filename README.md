@@ -8,8 +8,6 @@ Archived on Zenodo: [10.5281/zenodo.25804182](https://doi.org/10.5281/zenodo.258
 
 The R scripts in this package reproduce all results from cleaned data. `Results/` holds the results reported in the paper; a run writes the same files to `output/`.
 
-**The survey records and the map layers are not part of this package, because the terms of their providers do not allow passing them on.** The links below lead to the original files. `data/codebook.csv` describes every variable of the cleaned files that the scripts read.
-
 ## Data
 
 | File in `data/` | Content |
@@ -28,9 +26,8 @@ The R scripts in this package reproduce all results from cleaned data. `Results/
 | `spatial/*.gpkg` | Districts, neighbouring countries and lakes for the map |
 | `codebook.csv` | Every variable of the cleaned files |
 
-The files in `data/clean/` ending in `.rds` and the map layers in `data/spatial/` have to be placed there before a run. The other files are included. The scripts that build the cleaned files from the original survey files are available from the author on request.
-
-The surveys were carried out by the National Statistical Office of Malawi and can be downloaded after registration. Positions of households, places below the district and dates of birth are not in the cleaned files.
+The survey files are downloaded from the World Bank Microdata Library (https://microdata.worldbank.org, free registration);
+prices, rainfall and borders come from the sources below.
 
 | Data | Source |
 |----------------------------|--------------------------------------------------------------|
