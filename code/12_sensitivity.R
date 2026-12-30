@@ -112,7 +112,7 @@ print(R, digits = 3)
 # ------------------------------------------------------------------------------
 Fs <- sapply(c("dkid", "dad"), function(v) {
   m <- feols(as.formula(paste(v, "~", paste(IV0, collapse = "+"), "+", CTRL, "| eas")), Z, cluster = ~ea)
-  wald(m, IV0, print = FALSE)$stat
+  wald(m, paste0("^", IV0, "$"), print = FALSE)$stat
 })
 g <- b0$prof
 S <- data.table(

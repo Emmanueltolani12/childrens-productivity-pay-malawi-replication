@@ -134,6 +134,7 @@ nm <- c(
   "sugarcane"
 )
 Y <- merge(Y, H[, .(s, hid, defl)], by = c("s", "hid"))
+Y <- merge(Y, Z[, .(s, hid)], by = c("s", "hid")) # plots of the farms of the sample
 Y[, yr := y / defl]
 # Main crop: more than half of the plot
 Y[, crop := fifelse(main %in% nm & shmain > .5, main, "mixed or other")]
@@ -257,7 +258,7 @@ GR <- rbindlist(lapply(names(grw), function(n) {
     kidse = se(m)[1],
     man = coef(m)["am"],
     woman = coef(m)["af"],
-    days = x[, mean(dkid)]
+    days = x[, weighted.mean(dkid, wgt)]
   )
 }))
 fwrite(GR, file.path(EST, "groups.csv"))

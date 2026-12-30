@@ -3,7 +3,8 @@
 #   replace children.
 # Input:  farms.rds, plots_est.rds, labour.rds, persons.rds, households.rds
 # Output: productivity_pay.csv (Table 5, Figure 2), casual_hours.csv (hours of a casual day),
-#         productivity_pay_versions.csv (Table 5), substitution.csv (objective by elasticity of substitution)
+#         hour_limits.csv (pay by hour without limits on hours), productivity_pay_versions.csv (Table 5),
+#         substitution.csv (objective by elasticity of substitution)
 
 # ------------------------------------------------------------------------------
 # 1. Setup and data
@@ -14,12 +15,13 @@ setFixest_nthreads(2)
 Z <- readRDS(file.path(CLEAN, "farms.rds"))
 H <- readRDS(file.path(CLEAN, "households.rds"))
 P <- readRDS(file.path(CLEAN, "persons.rds"))
-# Days of men and women, and hours by age in units of six hours
-Y <- readRDS(file.path(CLEAN, "plots_est.rds"))[, .(dm = sum(dm), df = sum(df)), by = .(s, hid)]
-W <- readRDS(file.path(CLEAN, "labour.rds"))[,
+# Days of men and women, and hours by age in units of six hours, on the plots whose harvest is counted
+Y <- readRDS(file.path(CLEAN, "plots_est.rds"))
+W <- merge(readRDS(file.path(CLEAN, "labour.rds")), Y[, .(s, hid, plot)], by = c("s", "hid", "plot"))[,
   .(h1 = sum(hrs[age <= 13]) / 6, h2 = sum(hrs[age %between% c(14, 17)]) / 6, ha_ = sum(hrs[age >= 18]) / 6),
   by = .(s, hid)
 ]
+Y <- Y[, .(dm = sum(dm), df = sum(df)), by = .(s, hid)]
 Z <- merge(merge(Z, Y, by = c("s", "hid")), W, by = c("s", "hid"), all.x = TRUE)
 AM <- P[age >= 18 & !is.na(grade), .(admean = mean(grade)), by = .(s, hid)]
 Z <- merge(Z, AM, by = c("s", "hid"), all.x = TRUE)[is.na(admean), admean := -1]
@@ -33,7 +35,7 @@ d <- merge(
   by = c("s", "hid")
 )
 d[, r := log(g_pay) - median(log(g_pay)), by = s]
-d <- d[abs(r) < log(20)]
+d <- d[abs(r) <= log(20) + 1e-9] # pay more than 20 times above or below the median of the round is missing
 d[, g := factor(fcase(age <= 13, "k1", age <= 17, "k2", default = "adult"), c("adult", "k1", "k2"))]
 # Length of a casual day: hours of the last seven days over the usual days per week
 d[, hd := fifelse(h_gan > 0 & g_day > 0, h_gan / g_day, NA_real_)]
@@ -92,6 +94,13 @@ R <- rbindlist(lapply(names(E), function(u) {
 }))
 fwrite(R, file.path(EST, "productivity_pay.csv"))
 print(R[, .(unit, group, theta, lo, hi, beta, J, p, ratio, inhouse, p_equal, p_both)], digits = 3)
+
+# Pay by hour without limits on the hours of a casual day
+d[, lh0 := lw - log(hd)]
+HL <- pay("lh0", "g", "eas", k, c("k1", "k2"))
+HL[, p_equal := sapply(1:2, function(i) pchisq(E$hour$q(i, ratio[i]), 1, lower.tail = FALSE))]
+fwrite(HL, file.path(EST, "hour_limits.csv"))
+print(HL, digits = 3)
 
 # The comparison by day under other controls and samples
 ALT <- list(

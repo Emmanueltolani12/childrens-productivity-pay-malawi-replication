@@ -110,8 +110,9 @@ add(
 )
 add("boys", theta_iv(Z[g1 + g2 == 0], c("b1", "b2", "am", "af")))
 add("girls", theta_iv(Z[b1 + b2 == 0], c("g1", "g2", "am", "af")))
-# Hours instead of days, in units of six hours
-W <- readRDS(file.path(CLEAN, "labour.rds"))[,
+# Hours instead of days, in units of six hours, on the plots whose harvest is counted
+W <- readRDS(file.path(CLEAN, "plots_est.rds"))[, .(s, hid, plot)]
+W <- merge(readRDS(file.path(CLEAN, "labour.rds")), W, by = c("s", "hid", "plot"))[,
   .(h = sum(hrs[age < 18]) / 6, ha_ = sum(hrs[age >= 18]) / 6),
   by = .(s, hid)
 ]

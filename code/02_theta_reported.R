@@ -123,7 +123,7 @@ d[, `:=`(
 )]
 # Drop pay more than 20 times above or below the median of the round
 d[, r := lw - median(lw), by = s]
-d <- d[abs(r) < log(20)]
+d <- d[abs(r) <= log(20) + 1e-9]
 # Log pay regression -> pay ratios with 95% intervals
 pw <- function(m, nm) {
   data.table(
@@ -159,7 +159,7 @@ hw <- merge(hw[dd > 0 & ww > 0], H[dupl == 0 & rural == 1, .(s, hid, ea, eas)], 
 hw[, lw := log(ww)][, r := lw - median(lw), by = s]
 W <- rbind(
   W,
-  pw(feols(lw ~ who | eas, hw[abs(r) < log(20)], cluster = ~ea), "paid by farmers (under 15)")
+  pw(feols(lw ~ who | eas, hw[abs(r) <= log(20) + 1e-9], cluster = ~ea), "paid by farmers (under 15)")
 )
 fwrite(W, file.path(EST, "pay.csv"))
 print(W)

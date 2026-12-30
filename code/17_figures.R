@@ -207,7 +207,7 @@ u2 <- ggplot(G, aes(t, base_p50 / 1000, colour = k, shape = k)) +
   geom_point(size = 2.6, position = position_dodge(width = .45)) +
   facet_wrap(~pan) +
   scale_colour_manual(values = c("Cropped area" = NAVY, "Consumption per person" = PURP)) +
-  scale_shape_manual(values = c("Cropped area" = 16, "Consumption per person" = 17)) +
+  scale_shape_manual(values = c("Cropped area" = 16, "Consumption per person" = 15)) +
   scale_y_continuous(limits = c(0, 80), breaks = seq(0, 75, 25), expand = c(0, 0)) +
   labs(x = NULL, y = "Thousand MWK a season") +
   card

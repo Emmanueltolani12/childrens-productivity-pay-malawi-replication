@@ -140,16 +140,17 @@ fwrite(as.data.table(QN, keep.rownames = "q"), file.path(EST, "cover_q.csv"))
 # 5. Cost for the country, rural households of 2024
 # ------------------------------------------------------------------------------
 B <- merge(
-  H[s == "cs24" & rural == 1, .(s, hid, wgt, poor)],
+  H[s == "cs24" & rural == 1, .(s, hid, wgt, poor, crops)],
   Z[s == "cs24", .(s, hid, dkid, dad, hired, yr, cons24)],
   by = c("s", "hid"),
   all.x = TRUE
 )
 k <- C[s == "cs24" & rural == 1 & age %between% c(10, 17), .(nk = .N, n1 = sum(age <= 13), worked = sum(sdays > 0, na.rm = TRUE)), by = .(s, hid)]
 B <- merge(B, k, by = c("s", "hid"), all.x = TRUE)
-B[, `:=`(nk = na0(nk), farm = !is.na(yr), A = dad + hired)]
+# Farms are all households that grow crops; needs are summed over farms with a recorded harvest
+B[, `:=`(nk = na0(nk), farm = crops == 1, A = dad + hired)]
 for (e in names(E)) {
-  B[, (e) := fifelse(farm & dkid > 0, need(E[[e]]$beta, E[[e]]$theta, B), 0)]
+  B[, (e) := fifelse(!is.na(yr) & dkid > 0, need(E[[e]]$beta, E[[e]]$theta, B), 0)]
 }
 cost <- function(n, d, p) {
   data.table(
@@ -159,7 +160,7 @@ cost <- function(n, d, p) {
     payment = p,
     bn = sum(d$wgt * d$nk) * p / 1e9,
     budget = 100 * sum(d$wgt * d$nk) * p / 1e9 / BUDGET,
-    worked = 100 * sum(d$wgt * (d$dkid %in% 0 | is.na(d$dkid)) * d$nk) / sum(d$wgt * d$nk)
+    worked = 100 * sum(d$wgt * (na0(d$worked) == 0) * d$nk) / sum(d$wgt * d$nk)
   )
 }
 PAY <- c(10000, 25000, 50000) # payments per child aged 10-17 and season
@@ -189,12 +190,12 @@ O <- rbind(
   cost("poor farms with a child aged 10-13", B[farm & poor == 1][, nk := na0(n1)][nk > 0], p2)
 )
 # Exact compensation of every family: sum of all needs, with the range of the estimate
-rg <- range(over(E$base$reg, function(b, t) B[farm & dkid > 0, sum(wgt * need(b, t, .SD))] / 1e9))
+rg <- range(over(E$base$reg, function(b, t) B[!is.na(yr) & dkid > 0, sum(wgt * need(b, t, .SD))] / 1e9))
 O <- rbind(
   O,
   data.table(
     group = c("sum of needs, baseline", "sum of needs, fertiliser", "lowest", "highest"),
-    households = B[farm & dkid > 0, sum(wgt)] / 1000,
+    households = B[!is.na(yr) & dkid > 0, sum(wgt)] / 1000,
     bn = c(B[, sum(wgt * base)], B[, sum(wgt * fert)], rg * 1e9) / 1e9
   )[, budget := 100 * bn / BUDGET],
   fill = TRUE

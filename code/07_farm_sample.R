@@ -49,10 +49,11 @@ print(t(D))
 # 3. Children's share of labour and hours per day
 # ------------------------------------------------------------------------------
 L <- readRDS(file.path(CLEAN, "labour.rds"))[days > 0 & hrs > 0 & age >= 5]
+L <- merge(L, Z[, .(s, hid, wgt)], by = c("s", "hid"))
 z <- data.table(
   share = 100 * Z[, sum(wgt * dkid) / sum(wgt * (dkid + dad + hired))],
-  hours_child = L[age < 18, sum(hrs) / sum(days)],
-  hours_adult = L[age >= 18, sum(hrs) / sum(days)],
+  hours_child = L[age < 18, sum(wgt * hrs) / sum(wgt * days)],
+  hours_adult = L[age >= 18, sum(wgt * hrs) / sum(wgt * days)],
   seasons = nrow(Z)
 )
 fwrite(z, file.path(EST, "hours.csv"))

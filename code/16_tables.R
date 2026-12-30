@@ -81,7 +81,7 @@ tab(
     "MID",
     cw("Persons", "persons", 0)
   ),
-  "Rural residents, all rounds, survey weights. Hours per day are the hours of the last seven days divided by the usual days per week.",
+  "Rural residents, all rounds, survey weights. Hours per day are the hours of the last seven days divided by the usual days per week, at most 16.",
   "\\footnotesize"
 )
 for (k in list(c("10-13", "k1"), c("14-17", "k2"), c("women", "w"), c("men", "m"))) {
@@ -170,7 +170,7 @@ tab(
     )
   ),
   paste(
-    "Hired days include exchange labour. All columns control for log area cropped and its square and the sex, age and schooling of the head. Columns (1) to (6) have effects of enumeration area by round, column (7) of household and round. Column (6) adds the mean schooling of the adults and does not report members over 64. Standard errors clustered by enumeration area in parentheses.",
+    "Hired days include exchange labour. All columns control for log area cropped and its square and the sex, age, squared age and schooling of the head. Columns (1) to (6) have effects of enumeration area by round, column (7) of household and round. Column (6) adds the mean schooling of the adults and does not report members over 64. Standard errors clustered by enumeration area in parentheses.",
     SIG
   ),
   "\\footnotesize\\setlength{\\tabcolsep}{4pt}"
@@ -298,7 +298,7 @@ tab(
     rr("2010 and 2013", i_("early")),
     rr("2016, 2019 and 2024", i_("late")),
     rr(
-      "At most four members of working age",
+      "At most four members aged 10 and over",
       c_("households with at most four members of working age")
     ),
     rr("Farms on which all children are the head's own", w_("own only")),
@@ -387,7 +387,7 @@ tab(
     two("Rounds from 2016", "late"),
     list("MID", "C. Women relative to men", pr_("By day", x1("sex", "women")))
   ),
-  "Productivity is estimated by GMM with one weight for each group of workers and the controls of \\tabref{tab:theta}; hired days have the weight of adults (in panel C of men). Pay ratios come from regressions of log daily or hourly pay on age group (in panel C with sex). $p$: distance test that productivity equals the pay ratio of the same area and round.",
+  "Productivity is estimated by GMM with one weight for each group of workers and the controls of \\tabref{tab:theta}; hired days have the weight of adults (in panel C of men) and count as six hours. Pay ratios come from regressions of log daily or hourly pay on age group (in panel C with sex). $p$: distance test that productivity equals the pay ratio of the same area and round.",
   "\\footnotesize"
 )
 for (u in c("day", "hour")) for (g_ in c("k1", "k2")) {
@@ -420,7 +420,7 @@ for (u in c("schooling", "fertiliser", "late")) for (g_ in c("k1", "k2")) {
   num(paste0(z, "_p"), f(x$p_equal, 2))
 }
 SU <- rd_("substitution")
-num("su_max", f(max(SU$distance), 1))
+num("su_max", f(max(SU$distance), 2))
 
 # ------------------------------------------------------------------------------
 # 8. Table 7: farm value and pay by position in the labour market (tab_position)
@@ -451,7 +451,7 @@ tab(
     "MID",
     po("Farms", "farms", 0)
   ),
-  "Medians for values, pay and ratios, means otherwise; survey weights, MWK of 2024. Local pay is the median daily casual pay of adults in the enumeration area and round. In brackets, 95\\% confidence intervals for given farms. Hired work includes exchange labour.",
+  "Medians for values, pay and ratios, means otherwise; survey weights, MWK of 2024. Local pay is the median daily casual pay of adults in the enumeration area and round. In brackets, 95\\% confidence intervals for given farms. Hired work includes exchange labour. Families sell casual work if a member aged 18 or over had such work in the last 12 months. Average output is per adult day, with a child's day at the baseline ratio.",
   "\\footnotesize\\setlength{\\tabcolsep}{4pt}"
 )
 for (z in list(c("all", "all"), c("sells", "s"), c("neither", "n"), c("sells and hires", "sh"), c("hires", "h"))) {
@@ -656,7 +656,7 @@ tab(
     c("Poor (percent)", wy("pov0k")),
     c("\\quad without children's farm work", wy("pov1k"))
   ),
-  "Weighted medians. Values use the baseline estimate; in brackets, 95\\% intervals from 500 bootstrap samples of enumeration areas. Poverty at the national line in the cross-sectional surveys.",
+  "Weighted medians. Values use the baseline estimate; in brackets, 95\\% intervals from 500 bootstrap samples of enumeration areas. Casual pay is from the cross-sections and, for 2013, the panel. Poverty at the national line in the cross-sections.",
   "\\footnotesize"
 )
 for (i in seq_len(nrow(Y))) {
@@ -1039,7 +1039,7 @@ tab(
     c(ql[[k]], paste0(f(x$b, 2), st(pv(x$b, x$se))), se(x$se, 2))
   }),
   paste(
-    "Separate regressions of children's days on each characteristic with adults' days, log area and household-season effects. Standard errors clustered by enumeration area.",
+    "Separate regressions of children's days on each characteristic with days of adults and hired workers, log area and household-season effects. Standard errors clustered by enumeration area.",
     SIG
   )
 )
@@ -1167,7 +1167,7 @@ tab(
     x <- TY[i]
     c(f(x$pay, 0), f(x$base, 0), f(x$fert, 0), f(x$small, 0), f(x$large, 0), f(x$bn_poor, 0), f(x$budget_poor, 0))
   }),
-  "Families whose children work on the farm and that have a child aged 10--17. The cost is for one year and all children aged 10--17 on farms of poor rural households in 2024. The budget is that of the regular Social Cash Transfer Programme in 2024/25, MWK 87 billion without urban and emergency transfers \\citep{unicef2025budget}.",
+  "Families whose children work on the farm and that have a child aged 10--17. The cost is for one year and all children aged 10--17 in poor rural households that grow crops in 2024. The budget is that of the regular Social Cash Transfer Programme in 2024/25, MWK 87 billion without urban and emergency transfers \\citep{unicef2025budget}.",
   "\\footnotesize\\setlength{\\tabcolsep}{5pt}"
 )
 x <- TY[pay == 25000]
@@ -1256,7 +1256,7 @@ tab(
     list(c("\\quad Children", nn(PC, "neighbours", yj)))
   ),
   paste(
-    "Children aged 10--17 in rural areas. The cash transfer of the government and public works refer to the last 12 months, coupons to the last rainy season. First two panels: means over the children of a household that grows crops, with effects of the household and of region by month of interview; the second adds receipt in the next survey round to the first. Third panel: children, with effects of enumeration area by round and of age by sex, household weights. Standard errors clustered by enumeration area.",
+    "Children aged 10--17 in rural areas. The cash transfer of the government and public works refer to the last 12 months, coupons to the last rainy season. First two panels: means over the children of a household (output: farms with a recorded harvest), with effects of the household and of region by month of interview; the second adds receipt in the next survey round to the first. Third panel: children, with effects of enumeration area by round and of age by sex, survey weights. Controls are the size and composition of the household, its land, and the sex and age of the head, in the third panel also schooling of the head and orphanhood. Standard errors clustered by enumeration area.",
     SIG
   ),
   "\\footnotesize"
@@ -1288,6 +1288,10 @@ num("pg_wn", f(abs(x$b), 0))
 HR <- rd_("hours")
 V <- rd_("value_day")
 num("kid_share", f(HR$share, 0))
+x <- rd_("hour_limits")
+num("hl_k1", f(x$ratio[1], 2))
+num("hl_k2", f(x$ratio[2], 2))
+num("hl_p1", f(x$p_equal[1], 2))
 num("hours_k", f(HR$hours_child, 1))
 num("hours_a", f(HR$hours_adult, 1))
 num("d_ratio13", f(V[, 100 * mean(child / pay1013)], 0))
